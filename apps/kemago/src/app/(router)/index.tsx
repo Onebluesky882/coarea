@@ -8,14 +8,42 @@ import ReelsNerby from "@/components/homepage/ReelsNerby";
 import Search from "@/components/homepage/Search";
 import Categories from "@/components/homepage/Categories";
 import Activities from "@/components/homepage/Activities";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import LocationModal from "@/components/location/LocationModal";
+import type { User } from "@/types/user-auth";
+import { authClient } from "@/lib/auth-client";
+import { useFocusEffect } from "expo-router";
 export default function HomeScreen() {
 	const [openLocationModal, setopenLocationModal] = useState(false);
+	const [user, setUser] = useState<User | null>(null);
+	const [loading, setLoading] = useState(false);
+
+	useFocusEffect(
+		useCallback(() => {
+			let active = true;
+			const getUser = async () => {
+				try {
+					const res = await authClient.getSession();
+					if (active) {
+						setUser(res.data?.user ?? null);
+					}
+				} catch (error) {
+					console.error("Get session error:", error);
+					if (active) setUser(null);
+				} finally {
+					if (active) setLoading(false);
+				}
+			};
+			getUser();
+			return () => {
+				active = false;
+			};
+		}, []),
+	);
 
 	return (
 		<ScrollView className="  bg-[#FFFDF8]" showsVerticalScrollIndicator={false}>
-			<View className="px-5   pb-10">
+			<View className="px-5   pb-10 ">
 				{/* Header */}
 				<View className="flex-row items-center justify-between">
 					<View>
@@ -30,7 +58,12 @@ export default function HomeScreen() {
 				</View>
 
 				{/* Greeting */}
-				<Greeting city={""} country={""} onPress={() => setopenLocationModal(true)} />
+				<Greeting
+					user={user?.name ?? "Guest"}
+					city={""}
+					country={""}
+					onPress={() => setopenLocationModal(true)}
+				/>
 
 				{/* reels nerby */}
 				<ReelsNerby users={users} />

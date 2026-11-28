@@ -20,7 +20,7 @@
 				"noReactNativeRawText": {
 					"level": "error",
 					"options": {
-						"skip": ["AppText"]
+						"skip": ["AppText", "NativeTabs"]
 					}
 				}
 			}

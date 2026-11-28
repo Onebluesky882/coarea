@@ -10,12 +10,29 @@ Notifications.setNotificationHandler({
 });
 
 export async function sendNotification(title: string, body: string) {
-	return Notifications.scheduleNotificationAsync({
-		content: {
-			title,
-			body,
-			sound: true,
-		},
-		trigger: null,
-	});
+	try {
+		const { status: existingStatus } = await Notifications.getPermissionsAsync();
+
+		let finalStatus = existingStatus;
+
+		if (existingStatus !== "granted") {
+			const { status } = await Notifications.requestPermissionsAsync();
+			finalStatus = status;
+			if (finalStatus !== "granted") {
+				console.log("Notification permission not granted");
+				return;
+			}
+		}
+
+		await Notifications.scheduleNotificationAsync({
+			content: {
+				title,
+				body,
+				sound: "default",
+			},
+			trigger: null,
+		});
+	} catch (error) {
+		console.error("test. Notification Error:", error);
+	}
 }

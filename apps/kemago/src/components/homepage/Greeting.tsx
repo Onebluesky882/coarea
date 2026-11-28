@@ -1,14 +1,14 @@
-import { View, Text, Pressable } from "react-native";
+import { View, Pressable } from "react-native";
 import { AppText } from "../AppText";
 
 type LocationProp = {
 	city: string;
 	country: string;
+	user: string;
 	onPress?: () => void;
 };
 
-const Greeting = ({ city, country, onPress }: LocationProp) => {
-	const mockUser = "John Doe"; // Replace with actual user data when available
+const Greeting = ({ city, country, onPress, user }: LocationProp) => {
 	return (
 		<View>
 			<View className="mt-2">
@@ -16,7 +16,7 @@ const Greeting = ({ city, country, onPress }: LocationProp) => {
 			</View>
 			<View className="flex  flex-row items-center justify-between  ">
 				<AppText className=" pt-2 text-2xl text-gray-700" weight="text">
-					Hi {mockUser}
+					Hi {user || "guest"}
 				</AppText>
 				<Pressable onPress={onPress}>
 					<AppText className="mt-1 text-sm text-orange-500">

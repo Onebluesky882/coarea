@@ -10,11 +10,13 @@ import {
 	Alert,
 } from "react-native";
 import { authClient } from "@/lib/auth-client";
+import { useRouter } from "expo-router";
 
 export default function Index() {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [isLoading, setIsLoading] = useState(false);
+	const router = useRouter();
 
 	const handleLogin = async () => {
 		if (!email.trim() || !password) {
@@ -36,6 +38,7 @@ export default function Index() {
 			}
 
 			Alert.alert("สำเร็จ", "เข้าสู่ระบบเรียบร้อยแล้ว");
+			router.replace("/");
 		} catch {
 			Alert.alert("เกิดข้อผิดพลาด", "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
 		} finally {
@@ -107,7 +110,7 @@ export default function Index() {
 				<View className="mt-6 flex-row justify-center">
 					<Text className="text-neutral-500">ยังไม่มีบัญชี? </Text>
 
-					<Pressable onPress={() => Alert.alert("สมัครสมาชิก", "คุณสามารถเพิ่มหน้าสมัครสมาชิกได้")}>
+					<Pressable onPress={() => router.push("/(auth)/signup")}>
 						<Text className="font-bold text-neutral-900">สมัครสมาชิก</Text>
 					</Pressable>
 				</View>

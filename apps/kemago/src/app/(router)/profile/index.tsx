@@ -1,27 +1,69 @@
-import { useRouter } from "expo-router";
-import { useEffect } from "react";
-import { ScrollView, Text } from "react-native";
-import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { authClient } from "@/lib/auth-client";
-import { sendNotification } from "@/lib/notification";
+import AuthRequiredModal from "@/components/auth-user/AuthRequiredModal";
+import { AppText } from "@/components/AppText";
+import type { User } from "@/types/user-auth";
+
 const index = () => {
 	const router = useRouter();
-	useEffect(() => {
-		const auth = async () => {
-			const result = await authClient.getSession();
-			if (result.error) {
-				console.log("Auth Error:", result.error);
+	const [loading, setLoading] = useState(false);
+	const [authRequiredModal, setAuthRequiredModal] = useState(false);
+	const [user, setUser] = useState<User | null>(null);
 
-				await sendNotification("Kemago", "Authentication Error!");
-				return;
-			}
-			if (!result.data) {
-				router.replace("/login");
+	useEffect(() => {
+		const getUser = async () => {
+			try {
+				const res = await authClient.getSession();
+				setUser(res.data.user);
+			} catch (error) {
+				console.error("Get session error:", error);
+			} finally {
+				setLoading(false);
 			}
 		};
+		getUser();
+	}, []);
 
-		auth();
-	}, [router]);
+	const handleSignOut = async () => {
+		try {
+			await authClient.signOut();
+			setUser(null);
+			router.replace("/");
+		} catch (error) {
+			console.error("Sign out failed:", error);
+		}
+	};
+	useFocusEffect(
+		useCallback(() => {
+			let isMounted = true;
+			const checkAuth = async () => {
+				try {
+					const result = await authClient.getSession();
+
+					if (!isMounted) return;
+
+					if (!result.data) {
+						setAuthRequiredModal(true);
+					}
+				} catch (error) {
+					console.error("Auth Error:", error);
+				} finally {
+					if (isMounted) {
+						setLoading(false);
+					}
+				}
+			};
+			checkAuth();
+			return () => {
+				isMounted = false;
+			};
+		}, []),
+	);
+	if (loading) {
+		return <ActivityIndicator className="flex-1" />;
+	}
 
 	return (
 		<ScrollView
@@ -31,7 +73,15 @@ const index = () => {
 				alignItems: "center",
 			}}
 		>
-			<Text>Profile</Text>
+			<View>
+				<AppText>{user?.name}</AppText>
+				<AppText>hello</AppText>
+			</View>
+			<AuthRequiredModal visible={authRequiredModal} onClose={() => setAuthRequiredModal(false)} />
+
+			<Pressable onPress={handleSignOut}>
+				<AppText>SignOut</AppText>
+			</Pressable>
 		</ScrollView>
 	);
 };
