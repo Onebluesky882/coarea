@@ -3,10 +3,10 @@ apps/kemago/.DS_Store
 apps/kemago/.expo/*
 apps/kemago/ios/*
 apps/backend/auth/node_modules/*
-<<<<<<< HEAD
 apps/backend/auth/.env
 apps/backend/go/.env
 apps/kemago/android/*
-=======
 apps/kemago/android/*
->>>>>>> a2c2bf3 (feat : auth)
+apps/kemago/android/*
+apps/backend/auth/.env
+apps/backend/go/.env
