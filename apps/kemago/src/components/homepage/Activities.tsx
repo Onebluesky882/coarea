@@ -9,7 +9,6 @@ type ActivityProps = {
 	time: string;
 	people: string;
 	emoji: string;
-
 	host: string;
 };
 
@@ -55,7 +54,6 @@ const Activities = ({ activities }: Props) => {
 						<View className="mt-5 flex-row items-center justify-between border-t border-gray-100 pt-4">
 							<View>
 								<AppText className="text-xs text-gray-500">👥 {item.people}</AppText>
-
 								<AppText className="mt-1 text-xs text-gray-400">
 									{"Host:"}
 									{item.host}

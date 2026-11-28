@@ -1,7 +1,7 @@
 import { useFonts } from "expo-font";
 import "../global.css";
-
 import { Slot } from "expo-router";
+import "@/lib/notification";
 
 export default function Layout() {
 	const [loaded] = useFonts({
@@ -15,5 +15,6 @@ export default function Layout() {
 	if (!loaded) {
 		return null;
 	}
+
 	return <Slot />;
 }
