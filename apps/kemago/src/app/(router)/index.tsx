@@ -10,13 +10,19 @@ import Categories from "@/components/homepage/Categories";
 import Activities from "@/components/homepage/Activities";
 import { useCallback, useEffect, useState } from "react";
 import LocationModal from "@/components/location/LocationModal";
-import type { User } from "@/types/user-auth";
 import { authClient } from "@/lib/auth-client";
 import { useFocusEffect } from "expo-router";
+import { testDatabase } from "@/local-db/db/test";
+import type { User } from "better-auth/types";
 export default function HomeScreen() {
 	const [openLocationModal, setopenLocationModal] = useState(false);
 	const [user, setUser] = useState<User | null>(null);
 	const [loading, setLoading] = useState(false);
+
+	// test local db
+	useEffect(() => {
+		testDatabase();
+	}, []);
 
 	useFocusEffect(
 		useCallback(() => {

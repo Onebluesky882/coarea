@@ -1,23 +1,7 @@
-export type User = {
-	id: string;
-	name: string;
-	email: string;
-	emailVerified: boolean;
-	image: string | null;
-	createdAt: Date;
-	updatedAt: Date;
-};
+import type { authClient } from "@/lib/auth-client";
 
-export type Session = {
-	id: string;
-	token: string;
-	userId: string;
-	ipAddress: string;
-	userAgent: string;
-	createdAt: Date;
-	updatedAt: Date;
-	expiresAt: Date;
-};
+export type User = typeof authClient.$Infer.Session.user;
+export type Session = typeof authClient.$Infer.Session.session;
 
 export type AuthResponse = {
 	session: Session;

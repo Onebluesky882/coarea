@@ -16,7 +16,9 @@ const index = () => {
 		const getUser = async () => {
 			try {
 				const res = await authClient.getSession();
-				setUser(res.data.user);
+				if (res.data?.user) {
+					setUser(res.data?.user);
+				}
 			} catch (error) {
 				console.error("Get session error:", error);
 			} finally {
