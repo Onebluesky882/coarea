@@ -7,7 +7,7 @@ const config = getDefaultConfig(__dirname);
 config.transformer.babelTransformerPath = require.resolve("react-native-svg-transformer/expo");
 
 config.resolver.assetExts = config.resolver.assetExts.filter(
-	(ext) => !["svg", "sql"].includes(ext)
+	(ext) => !["svg", "sql"].includes(ext),
 );
 
 config.resolver.sourceExts = [

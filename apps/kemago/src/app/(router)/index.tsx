@@ -21,9 +21,8 @@ export default function HomeScreen() {
 
 	// test local db
 	useEffect(() => {
-		testDatabase();
-	}, []);
-
+	 testDatabase();
+	},[]);
 	useFocusEffect(
 		useCallback(() => {
 			let active = true;

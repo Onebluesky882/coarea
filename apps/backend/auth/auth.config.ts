@@ -12,7 +12,12 @@ export const auth = betterAuth({
 		enabled: true,
 	},
 
-	plugins: [
-		jwt(),
-	],
+	   plugins: [
+        jwt({
+            jwt: {
+                audience: "http://192.168.1.52:3000",
+								expirationTime: "7d",
+            },
+        }),
+    ],
 });

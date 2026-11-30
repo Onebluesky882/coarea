@@ -3,10 +3,12 @@ package server
 import (
 	"context"
 	"log"
+	"os"
 
 	"github.com/gofiber/fiber/v3"
 
 	"go-api/internal/database"
+	"go-api/internal/middleware"
 	"go-api/internal/post"
 )
 
@@ -20,11 +22,14 @@ func New() *FiberServer {
 	db := database.New()
 
 	ctx := context.Background()
+
+	// Initialize Post Table
 	if err := post.CreatePostTable(ctx, db.DB()); err != nil {
 		log.Fatal(err)
 	}
 
-		if err := database.InspectDatabase(ctx, db.DB());err != nil{
+	// Inspect Database
+	if err := database.InspectDatabase(ctx, db.DB()); err != nil {
 		log.Fatal(err)
 	}
 
@@ -33,11 +38,23 @@ func New() *FiberServer {
 			ServerHeader: "go-api",
 			AppName:      "go-api",
 		}),
-
-		db: database.New(),
+		db: db,
 	}
 
-// Register Routes
-	post.Register(server.App, db.DB())
+	// Initialize JWT Middleware
+	authMiddleware, err := middleware.NewAuthMiddleware(
+		ctx,
+		os.Getenv("AUTH_JWKS_URL"),
+		os.Getenv("AUTH_ISSUER"),
+		os.Getenv("AUTH_AUDIENCE"),
+	)
+
+	if err != nil {
+		log.Fatal("Failed to initialize auth middleware:", err)
+	}
+
+	// Register Middleware and Routes
+	server.RegisterFiberRoutes(authMiddleware)
+
 	return server
 }

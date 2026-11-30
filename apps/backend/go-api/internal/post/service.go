@@ -7,12 +7,12 @@ import (
 	"github.com/google/uuid"
 )
 
-type Service interface{
-	CreatePost(ctx context.Context, userID uuid.UUID, content *string) (*Post, error)
+type Service interface {
+	CreatePost(ctx context.Context, userID string, content *string) (*Post, error)
 }
 
 type postService struct {
-  repo Repository
+	repo Repository
 }
 
 func NewService(repo Repository) Service {
@@ -21,23 +21,23 @@ func NewService(repo Repository) Service {
 	}
 }
 
-func (u *postService) CreatePost(ctx context.Context ,userID uuid.UUID, content *string) (*Post , error){
- id , err := uuid.NewV7()
- if err != nil {
-	return nil, err
- }
- post := &Post{
-		ID:id ,
-		UserID: userID ,
-		Content:   content,
-		CreatedAt: time.Now(),
-		UpdatedAt: time.Now(),
- }
- 
-  err = u.repo.Create(ctx,post )
+func (u *postService) CreatePost(ctx context.Context, userID string, content *string) (*Post, error) {
+	id, err := uuid.NewV7()
 	if err != nil {
 		return nil, err
 	}
-	
- return  post , nil 
+	post := &Post{
+		ID:        id,
+		UserID:    userID,
+		Content:   content,
+		CreatedAt: time.Now(),
+		UpdatedAt: time.Now(),
+	}
+
+	err = u.repo.Create(ctx, post)
+	if err != nil {
+		return nil, err
+	}
+
+	return post, nil
 }

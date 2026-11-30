@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"go-api/internal/middleware"
 	"go-api/internal/server"
 	"log"
 	"os"
@@ -43,7 +44,14 @@ func main() {
 
 	server := server.New()
 
-	server.RegisterFiberRoutes()
+	authMiddleware, _ := middleware.NewAuthMiddleware(
+		context.Background(),
+		os.Getenv("AUTH_JWKS_URL"),
+		os.Getenv("AUTH_ISSUER"),
+		os.Getenv("AUTH_AUDIENCE"),
+	)
+
+	server.RegisterFiberRoutes(authMiddleware)
 
 	// Create a done channel to signal when the shutdown is complete
 	done := make(chan bool, 1)
