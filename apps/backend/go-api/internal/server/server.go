@@ -28,8 +28,6 @@ func New() *FiberServer {
 		log.Fatal(err)
 	}
 
-	
- 
 	server := &FiberServer{
 		App: fiber.New(fiber.Config{
 			ServerHeader: "go-api",

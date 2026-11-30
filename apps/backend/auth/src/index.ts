@@ -24,6 +24,7 @@ app.all("/api/auth/*", async (c) => {
 	return auth.handler(c.req.raw);
 });
 
+ 
 const port = Number(process.env.PORT ?? 3000);
 
 export default {

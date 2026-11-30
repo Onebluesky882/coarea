@@ -26,13 +26,11 @@ func (h *handlerPost)HandlerCreatePost(c fiber.Ctx) error{
  if err := c.Bind().Body(&body);err != nil{
 	return  fiber.NewError(fiber.StatusBadRequest, "invalid request body")
  }
-//  userID ,ok := c.Locals("userID").(uuid.UUID)
- // todo remove 
-	// MOCK USER ID (Testing only)
-	userID := uuid.MustParse("550e8400-e29b-41d4-a716-446655440000")
-  // if !ok{
-	//  return fiber.NewError(fiber.StatusUnauthorized, "unauthorized")
-	// }
+ userID ,ok := c.Locals("userID").(uuid.UUID)
+  
+  if !ok{
+	 return fiber.NewError(fiber.StatusUnauthorized, "unauthorized")
+	}
   result ,err := h.service.CreatePost(ctx ,userID , body.Content)
 
 if err != nil {
